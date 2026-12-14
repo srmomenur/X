@@ -1,0 +1,56 @@
+
+import java.io.*;
+import java.net.*;
+
+public class Client1 {
+    public static void main(String[] args) {
+
+        try {
+
+            Socket s = new Socket("localhost", 5);
+
+            System.out.println("client has been connected");
+
+            DataInputStream din =
+                new DataInputStream(s.getInputStream());
+
+            DataOutputStream dout =
+                new DataOutputStream(s.getOutputStream());
+
+            BufferedReader br =
+                new BufferedReader(
+                    new InputStreamReader(System.in));
+
+            String str = "";
+            String str2 = "";
+
+            while (!str.equals("exit")) {
+
+                // Client input
+                str = br.readLine();
+
+                // Send message to Server
+                dout.writeUTF(str);
+                dout.flush();
+
+                // If client types exit, stop here
+                if (str.equals("exit")) {
+                    break;
+                }
+
+                // Receive reply from Server
+                str2 = din.readUTF();
+
+                System.out.println("Server Says: " + str2);
+            }
+
+            // Close connection
+            din.close();
+            dout.close();
+            s.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
